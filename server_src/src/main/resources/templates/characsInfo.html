@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информация об отеле</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .hotel-info {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .hotel-info p {
+            margin-bottom: 10px;
+        }
+
+        .hotel-info span {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<h1>Информация об отеле</h1>
+
+<div class="hotel-info" id="hotelInfo">
+    <!-- Сюда будет загружаться информация об отеле -->
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Получение информации об отеле с сервера
+        fetch("/residingplacecharacteristics", {
+            method: "GET"
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok");
+                }
+                return response.json();
+            })
+            .then(data => {
+                // Полученные данные об отеле
+                const hotel = data;
+
+                // Заполнение информации об отеле на странице
+                const hotelInfo = document.getElementById("hotelInfo");
+                hotelInfo.innerHTML = `
+                    <p><span>Дата заезда:</span> ${hotel.checkInDate}</p>
+                    <p><span>Дата выезда:</span> ${hotel.checkOutDate}</p>
+                    <p><span>Категория номера:</span> ${hotel.roomCategory}</p>
+                    <p><span>Тип питания:</span> ${hotel.mealsType}</p>
+                    <p><span>Удобства:</span> ${hotel.conveniences}</p>
+                `;
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                // Обработка ошибки
+            });
+    });
+</script>
+
+</body>
+</html>

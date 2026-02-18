@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информация о предложении</title>
+    <link th:href="@{static/infoStyles.css}" rel="stylesheet" />
+</head>
+<body>
+<h1>Информация о предложении</h1>
+
+<div class="offer-info">
+    <h2>Информация о туре</h2>
+    <p>Дата вылета: <span th:text="${offer.departureDate}"></span></p>
+    <p>Дата возвращения: <span th:text="${offer.returnDate}"></span></p>
+    <p>Количество ночей: <span th:text="${offer.nightsCount}"></span></p>
+    <p>Количество туристов: <span th:text="${offer.touristsCount}"></span></p>
+    <p>Цена: <span th:text="${offer.price}"></span></p>
+</div>
+
+<div class="tour-info">
+    <h2>Информация о туре</h2>
+    <p>Описание: <span th:text="${tour.description}"></span></p>
+</div>
+
+<div class="tour-operator-info">
+    <h2>Информация о туроператоре</h2>
+    <p>Название: <span th:text="${tourOp.name}"></span></p>
+    <p>Email: <span th:text="${tourOp.email}"></span></p>
+    <p>Телефон: <span th:text="${tourOp.phone}"></span></p>
+    <p>Рейтинг: <span th:text="${tourOp.rating}"></span></p>
+</div>
+
+<!-- Кнопка "Забронировать" -->
+<div class="payment-button">
+    <button id="bookButton">Забронировать</button>
+</div>
+
+<script>
+    const offerPrice = [[${offer.price}]];
+
+    document.getElementById("bookButton").addEventListener("click", function() {
+        const offerId = /* Insert logic to get the offer ID */;
+        const userId = /* Insert logic to get the user ID */;
+        const paymentId = /* Insert logic to get the payment ID */;
+
+        const paymentData = {
+            status: "not paid",
+            price: offerPrice
+        }
+
+        fetch("/payments", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(paymentData)
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log("Payment created successful:", data);
+            })
+            .catch(error => {
+                console.error("Error:", error);
+            });
+
+        const bookingData = {
+            user_id: userId,
+            offer_id: offerId,
+            payment_id: paymentId,
+            status: "pending",
+            dateCreated: new Date().toISOString()
+        };
+
+        fetch("/bookings", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(bookingData)
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log("Booking successful:", data);
+                alert("Booking successful!");
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("Booking failed. Please try again.");
+            });
+    });
+</script>
+
+</body>
+</html>

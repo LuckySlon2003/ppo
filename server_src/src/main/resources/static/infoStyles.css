@@ -1,0 +1,68 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1, h2 {
+    color: #333;
+}
+
+.offer-info, .tour-info, .tour-operator-info {
+    margin-bottom: 30px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.offer-info h2, .tour-info h2, .tour-operator-info h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.offer-info p, .tour-info p, .tour-operator-info p {
+    margin: 10px 0;
+}
+
+.offer-info span, .tour-info span, .tour-operator-info span {
+    font-weight: bold;
+    color: #007bff;
+}
+
+/* Пример кнопки для возвращения на предыдущую страницу */
+.back-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #0056b3;
+}
+
+.payment-button button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.payment-button button:hover {
+    background-color: #0056b3;
+}

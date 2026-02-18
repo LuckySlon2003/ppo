@@ -1,0 +1,103 @@
+2024-06-02 01:03:29.611 [main] INFO  Application - Autoreload is disabled because the development mode is off.
+2024-06-02 01:03:30.380 [main] INFO  [Koin] - loaded 29 definitions - 0.531614 ms
+2024-06-02 01:03:30.381 [main] INFO  [Koin] - create eager instances ...
+2024-06-02 01:03:30.432 [main] INFO  Application - Application started in 0.866 seconds.
+2024-06-02 01:03:30.608 [DefaultDispatcher-worker-1] INFO  Application - Responding at http://localhost:8080
+2024-06-02 01:04:21.745 [eventLoopGroupProxy-4-1] TRACE io.ktor.routing.Routing - Trace for [addresses]
+/, segment:0 -> SUCCESS @ /
+  /addresses, segment:1 -> SUCCESS @ /addresses
+    /addresses/(method:POST), segment:1 -> SUCCESS @ /addresses/(method:POST)
+    /addresses/{id}, segment:1 -> FAILURE "Selector didn't match" @ /addresses/{id}
+  /bookings, segment:0 -> FAILURE "Selector didn't match" @ /bookings
+  /offers, segment:0 -> FAILURE "Selector didn't match" @ /offers
+  /paymentsInfo, segment:0 -> FAILURE "Selector didn't match" @ /paymentsInfo
+  /payments, segment:0 -> FAILURE "Selector didn't match" @ /payments
+  /residingPlacesCharacteristics, segment:0 -> FAILURE "Selector didn't match" @ /residingPlacesCharacteristics
+  /residingPlaces, segment:0 -> FAILURE "Selector didn't match" @ /residingPlaces
+  /tourOperators, segment:0 -> FAILURE "Selector didn't match" @ /tourOperators
+  /tours, segment:0 -> FAILURE "Selector didn't match" @ /tours
+  /users, segment:0 -> FAILURE "Selector didn't match" @ /users
+Matched routes:
+  "" -> "addresses" -> "(method:POST)"
+Route resolve result:
+  SUCCESS @ /addresses/(method:POST)
+2024-06-02 01:04:21.759 [eventLoopGroupProxy-4-1] TRACE i.k.server.engine.DefaultTransform - No Default Transformations found for class io.ktor.utils.io.ByteBufferChannel and expected type TypeInfo(type=class com.example.route.model.AddressRouteModel, reifiedType=class com.example.route.model.AddressRouteModel, kotlinType=com.example.route.model.AddressRouteModel) for call /addresses
+2024-06-02 01:04:21.910 [DefaultDispatcher-worker-1] DEBUG Exposed - INSERT INTO addresses (country, house_number, id, locality, street) VALUES ('This', 'test', 'd650a0cf-0aac-4bce-b56c-5c9b446c5793', 'is', 'another')
+2024-06-02 01:04:21.916 [eventLoopGroupProxy-4-1] TRACE i.k.s.p.c.ContentNegotiation - Skipping response body transformation from HttpStatusCode to OutgoingContent for the POST /addresses request because the HttpStatusCode type is ignored. See [ContentNegotiationConfig::ignoreType].
+2024-06-02 01:04:21.923 [eventLoopGroupProxy-4-1] INFO  Application - Inserted address with ID: d650a0cf-0aac-4bce-b56c-5c9b446c5793
+2024-06-02 01:05:54.915 [eventLoopGroupProxy-4-2] TRACE io.ktor.routing.Routing - Trace for [addresses, d650a0cf-0aac-4bce-b56c-5c9b446c5793]
+/, segment:0 -> SUCCESS @ /
+  /addresses, segment:1 -> SUCCESS @ /addresses
+    /addresses/(method:POST), segment:1 -> FAILURE "Selector didn't match" @ /addresses/(method:POST)
+    /addresses/{id}, segment:2 -> SUCCESS; Parameters [id=[d650a0cf-0aac-4bce-b56c-5c9b446c5793]] @ /addresses/{id}
+      /addresses/{id}/(method:GET), segment:2 -> SUCCESS @ /addresses/{id}/(method:GET)
+      /addresses/{id}/(method:PUT), segment:2 -> FAILURE "Selector didn't match" @ /addresses/{id}/(method:PUT)
+      /addresses/{id}/(method:DELETE), segment:2 -> FAILURE "Selector didn't match" @ /addresses/{id}/(method:DELETE)
+  /bookings, segment:0 -> FAILURE "Selector didn't match" @ /bookings
+  /offers, segment:0 -> FAILURE "Selector didn't match" @ /offers
+  /paymentsInfo, segment:0 -> FAILURE "Selector didn't match" @ /paymentsInfo
+  /payments, segment:0 -> FAILURE "Selector didn't match" @ /payments
+  /residingPlacesCharacteristics, segment:0 -> FAILURE "Selector didn't match" @ /residingPlacesCharacteristics
+  /residingPlaces, segment:0 -> FAILURE "Selector didn't match" @ /residingPlaces
+  /tourOperators, segment:0 -> FAILURE "Selector didn't match" @ /tourOperators
+  /tours, segment:0 -> FAILURE "Selector didn't match" @ /tours
+  /users, segment:0 -> FAILURE "Selector didn't match" @ /users
+Matched routes:
+  "" -> "addresses" -> "{id}" -> "(method:GET)"
+Route resolve result:
+  SUCCESS; Parameters [id=[d650a0cf-0aac-4bce-b56c-5c9b446c5793]] @ /addresses/{id}/(method:GET)
+2024-06-02 01:05:54.954 [DefaultDispatcher-worker-1] DEBUG Exposed - SELECT addresses.id, addresses.country, addresses.locality, addresses.street, addresses.house_number FROM addresses WHERE addresses.id = 'd650a0cf-0aac-4bce-b56c-5c9b446c5793'
+2024-06-02 01:05:54.989 [eventLoopGroupProxy-4-2] INFO  Application - Get address with ID: d650a0cf-0aac-4bce-b56c-5c9b446c5793
+2024-06-02 01:06:22.801 [eventLoopGroupProxy-4-3] TRACE io.ktor.routing.Routing - Trace for [addresses, d650a0cf-0aac-4bce-b56c-5c9b446c5794]
+/, segment:0 -> SUCCESS @ /
+  /addresses, segment:1 -> SUCCESS @ /addresses
+    /addresses/(method:POST), segment:1 -> FAILURE "Selector didn't match" @ /addresses/(method:POST)
+    /addresses/{id}, segment:2 -> SUCCESS; Parameters [id=[d650a0cf-0aac-4bce-b56c-5c9b446c5794]] @ /addresses/{id}
+      /addresses/{id}/(method:GET), segment:2 -> SUCCESS @ /addresses/{id}/(method:GET)
+      /addresses/{id}/(method:PUT), segment:2 -> FAILURE "Selector didn't match" @ /addresses/{id}/(method:PUT)
+      /addresses/{id}/(method:DELETE), segment:2 -> FAILURE "Selector didn't match" @ /addresses/{id}/(method:DELETE)
+  /bookings, segment:0 -> FAILURE "Selector didn't match" @ /bookings
+  /offers, segment:0 -> FAILURE "Selector didn't match" @ /offers
+  /paymentsInfo, segment:0 -> FAILURE "Selector didn't match" @ /paymentsInfo
+  /payments, segment:0 -> FAILURE "Selector didn't match" @ /payments
+  /residingPlacesCharacteristics, segment:0 -> FAILURE "Selector didn't match" @ /residingPlacesCharacteristics
+  /residingPlaces, segment:0 -> FAILURE "Selector didn't match" @ /residingPlaces
+  /tourOperators, segment:0 -> FAILURE "Selector didn't match" @ /tourOperators
+  /tours, segment:0 -> FAILURE "Selector didn't match" @ /tours
+  /users, segment:0 -> FAILURE "Selector didn't match" @ /users
+Matched routes:
+  "" -> "addresses" -> "{id}" -> "(method:GET)"
+Route resolve result:
+  SUCCESS; Parameters [id=[d650a0cf-0aac-4bce-b56c-5c9b446c5794]] @ /addresses/{id}/(method:GET)
+2024-06-02 01:06:22.829 [DefaultDispatcher-worker-1] DEBUG Exposed - SELECT addresses.id, addresses.country, addresses.locality, addresses.street, addresses.house_number FROM addresses WHERE addresses.id = 'd650a0cf-0aac-4bce-b56c-5c9b446c5794'
+2024-06-02 01:06:22.830 [eventLoopGroupProxy-4-3] TRACE i.k.s.p.c.ContentNegotiation - Skipping response body transformation from HttpStatusCode to OutgoingContent for the GET /addresses/d650a0cf-0aac-4bce-b56c-5c9b446c5794 request because the HttpStatusCode type is ignored. See [ContentNegotiationConfig::ignoreType].
+2024-06-02 01:06:22.831 [eventLoopGroupProxy-4-3] ERROR Application - There is no address with such ID: d650a0cf-0aac-4bce-b56c-5c9b446c5794
+2024-06-02 01:06:58.391 [eventLoopGroupProxy-4-4] TRACE io.ktor.routing.Routing - Trace for [addresses, d650a0cf-0aac-4bce-b56c-5c9b446c5793]
+/, segment:0 -> SUCCESS @ /
+  /addresses, segment:1 -> SUCCESS @ /addresses
+    /addresses/(method:POST), segment:1 -> FAILURE "Selector didn't match" @ /addresses/(method:POST)
+    /addresses/{id}, segment:2 -> SUCCESS; Parameters [id=[d650a0cf-0aac-4bce-b56c-5c9b446c5793]] @ /addresses/{id}
+      /addresses/{id}/(method:GET), segment:2 -> FAILURE "Selector didn't match" @ /addresses/{id}/(method:GET)
+      /addresses/{id}/(method:PUT), segment:2 -> FAILURE "Selector didn't match" @ /addresses/{id}/(method:PUT)
+      /addresses/{id}/(method:DELETE), segment:2 -> SUCCESS @ /addresses/{id}/(method:DELETE)
+  /bookings, segment:0 -> FAILURE "Selector didn't match" @ /bookings
+  /offers, segment:0 -> FAILURE "Selector didn't match" @ /offers
+  /paymentsInfo, segment:0 -> FAILURE "Selector didn't match" @ /paymentsInfo
+  /payments, segment:0 -> FAILURE "Selector didn't match" @ /payments
+  /residingPlacesCharacteristics, segment:0 -> FAILURE "Selector didn't match" @ /residingPlacesCharacteristics
+  /residingPlaces, segment:0 -> FAILURE "Selector didn't match" @ /residingPlaces
+  /tourOperators, segment:0 -> FAILURE "Selector didn't match" @ /tourOperators
+  /tours, segment:0 -> FAILURE "Selector didn't match" @ /tours
+  /users, segment:0 -> FAILURE "Selector didn't match" @ /users
+Matched routes:
+  "" -> "addresses" -> "{id}" -> "(method:DELETE)"
+Route resolve result:
+  SUCCESS; Parameters [id=[d650a0cf-0aac-4bce-b56c-5c9b446c5793]] @ /addresses/{id}/(method:DELETE)
+2024-06-02 01:06:58.434 [DefaultDispatcher-worker-1] DEBUG Exposed - DELETE FROM addresses WHERE addresses.id = 'd650a0cf-0aac-4bce-b56c-5c9b446c5793'
+2024-06-02 01:06:58.435 [eventLoopGroupProxy-4-4] TRACE i.k.s.p.c.ContentNegotiation - Skipping response body transformation from HttpStatusCode to OutgoingContent for the DELETE /addresses/d650a0cf-0aac-4bce-b56c-5c9b446c5793 request because the HttpStatusCode type is ignored. See [ContentNegotiationConfig::ignoreType].
+2024-06-02 01:06:58.436 [eventLoopGroupProxy-4-4] INFO  Application - Deleted address with ID: d650a0cf-0aac-4bce-b56c-5c9b446c5793
+2024-06-02 01:28:49.917 [main] INFO  Application - Autoreload is disabled because the development mode is off.
+2024-06-02 01:28:50.648 [main] INFO  [Koin] - loaded 29 definitions - 0.541212 ms
+2024-06-02 01:28:50.649 [main] INFO  [Koin] - create eager instances ...
+2024-06-02 01:28:50.691 [main] INFO  Application - Application started in 0.819 seconds.
+2024-06-02 01:28:50.869 [DefaultDispatcher-worker-1] INFO  Application - Responding at http://localhost:8080

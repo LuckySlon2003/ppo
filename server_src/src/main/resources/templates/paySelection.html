@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор карты для оплаты</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .payment-card {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card-info {
+            margin-bottom: 10px;
+        }
+
+        .card-info span {
+            font-weight: bold;
+        }
+
+        .payment-button {
+            margin-top: 20px;
+        }
+
+        .payment-button button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .payment-button button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<h1>Выбор карты для оплаты</h1>
+
+<div class="payment-card">
+    <div class="card-info">
+        <span>Номер карты:</span> 1234 5678 9012 3456
+    </div>
+    <div class="card-info">
+        <span>Срок действия:</span> 12/25
+    </div>
+    <div class="card-info">
+        <span>Имя владельца:</span> John Doe
+    </div>
+</div>
+
+<div class="payment-card">
+    <div class="card-info">
+        <span>Номер карты:</span> 2345 6789 0123 4567
+    </div>
+    <div class="card-info">
+        <span>Срок действия:</span> 01/26
+    </div>
+    <div class="card-info">
+        <span>Имя владельца:</span> Jane Smith
+    </div>
+</div>
+
+<div class="payment-button">
+    <button onclick="location.href='/confirm-payment'">Выбрать</button>
+</div>
+
+</body>
+</html>

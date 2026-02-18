@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информация об адресе</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .address-info {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .address-info p {
+            margin-bottom: 10px;
+        }
+
+        .address-info span {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<h1>Информация об адресе</h1>
+
+<div class="address-info" id="addressInfo">
+    <!-- Сюда будет загружаться информация об адресе -->
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Получение информации об адресе с сервера
+        fetch("/address", {
+            method: "GET"
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok");
+                }
+                return response.json();
+            })
+            .then(data => {
+                // Полученные данные об адресе
+                const address = data;
+
+                // Заполнение информации об адресе на странице
+                const addressInfo = document.getElementById("addressInfo");
+                addressInfo.innerHTML = `
+                    <p><span>Страна:</span> ${address.country}</p>
+                    <p><span>Населенный пункт:</span> ${address.locality}</p>
+                    <p><span>Улица:</span> ${address.street}</p>
+                    <p><span>Номер дома:</span> ${address.houseNumber}</p>
+                `;
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                // Обработка ошибки
+            });
+    });
+</script>
+
+</body>
+</html>

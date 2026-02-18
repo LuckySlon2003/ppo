@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Изменение данных пользователя</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<h1>Изменение данных пользователя</h1>
+
+<form id="userDataForm">
+    <label for="name">Имя:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="surname">Фамилия:</label>
+    <input type="text" id="surname" name="surname" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="phone">Телефон:</label>
+    <input type="text" id="phone" name="phone" required>
+
+    <label for="password">Пароль:</label>
+    <input type="password" id="password" name="password" required>
+
+    <label for="profilePicture">Изображение профиля:</label>
+    <input type="text" id="profilePicture" name="profilePicture">
+
+    <input type="submit" value="Сохранить">
+</form>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Заполнение формы данными о пользователе
+        fetch("/user-data", {
+            method: "GET"
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok");
+                }
+                return response.json();
+            })
+            .then(data => {
+                // Заполнение формы данными о пользователе
+                document.getElementById("name").value = data.name;
+                document.getElementById("surname").value = data.surname;
+                document.getElementById("email").value = data.email;
+                document.getElementById("phone").value = data.phone;
+                document.getElementById("password").value = data.password;
+                document.getElementById("profilePicture").value = data.profilePicture;
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                // Обработка ошибки
+            });
+
+        // Обработка отправки формы
+        document.getElementById("userDataForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Отменить стандартное действие отправки формы
+
+            const form = event.target;
+            const formData = new FormData(form);
+
+            const jsonData = {};
+            formData.forEach((value, key) => {
+                jsonData[key] = value;
+            });
+
+            fetch("/update-user-data", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(jsonData)
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Network response was not ok");
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log(data); // Обработка успешного ответа от сервера
+                    alert("Данные успешно обновлены!");
+                })
+                .catch(error => {
+                    console.error("Error:", error);
+                    // Обработка ошибки
+                });
+        });
+    });
+</script>
+
+</body>
+</html>

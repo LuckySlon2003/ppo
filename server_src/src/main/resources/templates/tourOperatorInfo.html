@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Информация о туроператоре</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1, h2 {
+      color: #333;
+    }
+
+    .tour-operator-info {
+      margin-top: 20px;
+    }
+
+    .info-item {
+      margin-bottom: 10px;
+    }
+
+    .info-label {
+      font-weight: bold;
+    }
+
+    .info-value {
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+<h1>Информация о туроператоре</h1>
+
+<div class="tour-operator-info">
+  <div class="info-item">
+    <span class="info-label">Название:</span>
+    <span class="info-value" id="operatorName"></span>
+  </div>
+  <div class="info-item">
+    <span class="info-label">Email:</span>
+    <span class="info-value" id="operatorEmail"></span>
+  </div>
+  <div class="info-item">
+    <span class="info-label">Телефон:</span>
+    <span class="info-value" id="operatorPhone"></span>
+  </div>
+  <div class="info-item">
+    <span class="info-label">Рейтинг:</span>
+    <span class="info-value" id="operatorRating"></span>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // Получение данных о туроператоре
+    fetch("/tour-operator-info", {
+      method: "GET"
+    })
+            .then(response => {
+              if (!response.ok) {
+                throw new Error("Network response was not ok");
+              }
+              return response.json();
+            })
+            .then(data => {
+              // Заполнение информации о туроператоре
+              document.getElementById("operatorName").textContent = data.name;
+              document.getElementById("operatorEmail").textContent = data.email;
+              document.getElementById("operatorPhone").textContent = data.phone;
+              document.getElementById("operatorRating").textContent = data.rating;
+            })
+            .catch(error => {
+              console.error("Error:", error);
+              // Обработка ошибки
+            });
+  });
+</script>
+
+</body>
+</html>

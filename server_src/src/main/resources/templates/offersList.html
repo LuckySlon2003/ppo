@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список доступных туров</title>
+    <link th:href="@{static/offersStyles.css}" rel="stylesheet" />
+</head>
+<body>
+<h1>Список доступных туров</h1>
+<table id="tourTable">
+    <thead>
+    <tr>
+        <th>Дата вылета</th>
+        <th>Дата возвращения</th>
+        <th>Количество ночей</th>
+        <th>Количество туристов</th>
+        <th>Цена</th>
+    </tr>
+    </thead>
+    <tbody id="tourTableBody">
+    <!-- Здесь будут заполняться данные о турах из JavaScript -->
+    </tbody>
+</table>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Получение данных о турах и их заполнение в таблицу
+        fetch("/offers/all", {
+            method: "GET"
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok");
+                }
+                return response.json();
+            })
+            .then(data => {
+                // Полученные данные о турах
+                const offers = data;
+
+                // Получаем элементы таблицы
+                const tableBody = document.getElementById("tourTableBody");
+
+                // Заполняем таблицу данными о турах
+                offers.forEach(offer => {
+                    const row = document.createElement("tr");
+                    row.innerHTML = `
+                    <td>${offer.departureDate}</td>
+                    <td>${offer.returnDate}</td>
+                    <td>${offer.nightsCount}</td>
+                    <td>${offer.touristsCount}</td>
+                    <td>${offer.price}</td>
+                `;
+                    // Добавляем обработчик клика для строки таблицы
+                    row.addEventListener("click", function() {
+                        window.location.href = `/offers/${offer.id}`;
+                    });
+                    tableBody.appendChild(row);
+                });
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                // Обработка ошибки
+            });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История бронирований</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+<h1>История бронирований</h1>
+
+<table id="historyTable">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Описание</th>
+        <th>Дата вылета</th>
+        <th>Дата возвращения</th>
+    </tr>
+    </thead>
+    <tbody id="historyTableBody">
+    <!-- Сюда будет загружаться информация об истории бронирований -->
+    </tbody>
+</table>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Получение информации об истории бронирований с сервера
+        fetch("/history", {
+            method: "GET"
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok");
+                }
+                return response.json();
+            })
+            .then(data => {
+                // Полученный список истории бронирований
+                const historyList = data;
+
+                // Получаем элемент таблицы
+                const tableBody = document.getElementById("historyTableBody");
+
+                // Заполняем таблицу данными об истории бронирований
+                historyList.forEach(history => {
+                    const row = document.createElement("tr");
+                    row.innerHTML = `
+                        <td>${history.id}</td>
+                        <td>${history.description}</td>
+                        <td>${history.departureDate}</td>
+                        <td>${history.returnDate}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                // Обработка ошибки
+            });
+    });
+</script>
+
+</body>
+</html>

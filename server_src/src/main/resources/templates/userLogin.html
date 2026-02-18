@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход пользователя</title>
+    <link rel="stylesheet" th:href="@{static/regStyles.css}" />
+</head>
+<body>
+<h1>Вход в систему</h1>
+<form id="loginForm">
+    <label for="email">Электронная почта:</label><br>
+    <input type="email" id="email" name="email" required><br>
+
+    <label for="password">Пароль:</label><br>
+    <input type="password" id="password" name="password" required><br>
+
+    <input type="submit" value="Войти">
+</form>
+<!--<script>-->
+<!--    document.getElementById("loginForm").addEventListener("submit", function(event) {-->
+<!--        event.preventDefault(); // Отменить стандартное действие отправки формы-->
+
+<!--        const form = event.target;-->
+<!--        const formData = new FormData(form);-->
+
+<!--        const jsonData = {};-->
+<!--        formData.forEach((value, key) => {-->
+<!--            jsonData[key] = value;-->
+<!--        });-->
+
+<!--        fetch("/login", {-->
+<!--            method: "POST",-->
+<!--            headers: {-->
+<!--                "Content-Type": "application/json"-->
+<!--            },-->
+<!--            body: JSON.stringify(jsonData)-->
+<!--        })-->
+<!--            .then(response => {-->
+<!--                if (response.ok) {-->
+<!--                    return response.text(); // Получаем HTML в виде текста-->
+<!--                } else {-->
+<!--                    throw new Error("Network response was not ok");-->
+<!--                }-->
+<!--            })-->
+<!--            .then(html => {-->
+<!--                // Создаем временный элемент для парсинга HTML-->
+<!--                const parser = new DOMParser();-->
+<!--                const doc = parser.parseFromString(html, 'text/html');-->
+
+<!--                // Заменяем содержимое текущей страницы новым HTML-->
+<!--                document.documentElement.innerHTML = doc.documentElement.innerHTML;-->
+<!--            })-->
+<!--            .catch(error => {-->
+<!--                console.error("Error:", error);-->
+<!--                // Обработка ошибки-->
+<!--            });-->
+<!--    });-->
+<!--</script>-->
+<script>
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+        event.preventDefault(); // Отменить стандартное действие отправки формы
+
+        const form = event.target;
+        const formData = new FormData(form);
+
+        const jsonData = {};
+        formData.forEach((value, key) => {
+            jsonData[key] = value;
+        });
+
+        fetch("/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(jsonData)
+        })
+            .then(response => {
+                if (response.ok) {
+                    // Перейти на страницу списка туров при успешном ответе
+                    window.location.href = "/offers";
+                    return response.text(); // Получаем HTML в виде текста (если нужно)
+                } else {
+                    throw new Error("Network response was not ok");
+                }
+            })
+            .then(html => {
+                // Если нужно обработать HTML ответ
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                // Обработка ошибки
+            });
+    });
+</script>
+</body>
+</html>
